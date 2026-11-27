@@ -1,0 +1,119 @@
+/* 디자인 토큰 */
+
+/* 색 */
+:root {
+  --background: #fff;
+  --foreground: #000;
+  --muted: #f0f0f0;              /* 선택 · 호버 바탕 */
+  --muted-foreground: #737373;   /* 보조 글자 */
+  --disabled: #b3b3b3;           /* 비활성 글자 */
+  --border: #ccc;                /* 입력 · 보조 버튼 테두리 */
+  --border-strong: #404040;      /* 카드 · 메뉴 테두리 */
+  --divider: #d9d9d9;            /* 카드 안 구분선 */
+  --tick: #a6a6a6;               /* 시간 띠 눈금 · 스크롤바 */
+  --stripe: #fbfbfb;             /* 표 줄무늬 */
+  --mark-off: #bfbfbf;           /* 비교에서 빠진 대상 */
+  --scrim: rgb(0 0 0 / 20%);     /* 대화상자 뒤 */
+  --map-land: #f8f4f0;           /* 기본 지도 바탕 */
+  --map-plain: #f0f0f0;          /* 무지 지도 바탕 */
+
+  /* 비교 색 */
+  --compare-1: #0072b2;
+  --compare-2: #d55e00;
+  --compare-3: #009e73;
+  --compare-4: #cc79a7;
+  --compare-5: #e69f00;
+  --compare-6: #56b4e9;
+  --compare-7: #f0e442;
+
+  /* shadcn 이름 매핑 */
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --secondary: var(--background);
+  --secondary-foreground: var(--foreground);
+  --accent: var(--muted);
+  --accent-foreground: var(--foreground);
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --destructive: var(--foreground);
+  --input: var(--border);
+  --ring: var(--foreground);
+
+}
+
+/* 글자 · 둥글기 · 움직임 */
+@theme {
+  --color-*: initial; /* 기본 팔레트 끔 */
+  --font-sans: 'Noto Sans KR', system-ui, sans-serif;
+
+  --text-title: 14px;      --text-title--line-height: 20px;      --text-title--font-weight: 700;
+  --text-field: 14px;      --text-field--line-height: 20px;
+  --text-strong: 12px;     --text-strong--line-height: 18px;     --text-strong--font-weight: 700;
+  --text-medium: 12px;     --text-medium--line-height: 18px;     --text-medium--font-weight: 500;
+  --text-body: 12px;       --text-body--line-height: 18px;
+  --text-sub-strong: 11px; --text-sub-strong--line-height: 16px; --text-sub-strong--font-weight: 700;
+  --text-sub-medium: 11px; --text-sub-medium--line-height: 16px; --text-sub-medium--font-weight: 500;
+  --text-sub: 11px;        --text-sub--line-height: 16px;
+  --text-small: 10px;      --text-small--line-height: 14px;
+  --text-num-l: 20px;      --text-num-l--line-height: 26px;      --text-num-l--font-weight: 700;
+  --text-num-xl: 28px;     --text-num-xl--line-height: 34px;     --text-num-xl--font-weight: 700;
+
+  --radius-xs: 3px;   /* 체크 상자 */
+  --radius-sm: 6px;   /* 썸네일 */
+  --radius-md: 8px;   /* 입력 칸 · 툴팁 · 표 줄 */
+  --radius-lg: 10px;  /* 메뉴 항목 */
+  --radius-xl: 12px;  /* 목록 줄 */
+  --radius-2xl: 16px; /* 소스 카드 · 범례 */
+  --radius-3xl: 20px; /* 카드 · 메뉴 · 대화상자 */
+
+  /* 전환 기본값 */
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: ease-out;
+
+  /* 등장 애니메이션 */
+  --animate-panel: var(--panel-enter, panel-enter) 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-pop: panel-enter 180ms ease-out;
+  --animate-scrim: scrim-enter 150ms ease-out;
+  --animate-account: account-expand 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-spin: spin 0.8s linear infinite;
+
+  @keyframes panel-enter { from { opacity: 0; translate: 0 var(--enter-offset, 6px); } }
+  @keyframes data-enter { from { opacity: 0; translate: 0 var(--enter-offset, 6px); } }
+  @keyframes workspace-enter { from { opacity: 0; translate: 0 var(--enter-offset, 6px); } }
+  @keyframes scrim-enter { from { opacity: 0; } }
+  @keyframes account-expand {
+    from { clip-path: inset(0 calc(100% - 44px) calc(100% - 44px) 0 round 22px); }
+    to { clip-path: inset(0 0 0 0 round 22px); }
+  }
+}
+
+/* 색 → 클래스 */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-disabled: var(--disabled);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-divider: var(--divider);
+  --color-tick: var(--tick);
+  --color-stripe: var(--stripe);
+  --color-mark-off: var(--mark-off);
+  --color-scrim: var(--scrim);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-destructive: var(--destructive);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}

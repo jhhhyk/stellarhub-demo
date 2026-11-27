@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+@import "tailwindcss";
+@import "shadcn/tailwind.css";
+@import "./tokens.css";
+
+@layer base {
+  * { @apply border-border; }
+  html, body, #root { @apply h-full overflow-hidden; }
+  body { @apply bg-background text-body text-foreground antialiased; }
+  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+}
+
+/* 스크롤 영역 */
+@layer components {
+  .scroll { overflow-y: auto; scrollbar-width: thin; scrollbar-color: transparent transparent; --enter-offset: 0px; }
+  .scroll:hover, .scroll:active { scrollbar-color: var(--tick) transparent; }
+  .scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scroll::-webkit-scrollbar-thumb { background: transparent; border-radius: 3px; }
+  .scroll:hover::-webkit-scrollbar-thumb { background: var(--tick); }
+  .scroll[data-more='down'] { mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); }
+  .scroll[data-more='up'] { mask-image: linear-gradient(to top, #000 calc(100% - 28px), transparent); }
+  .scroll[data-more='both'] { mask-image: linear-gradient(to bottom, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
+  .hide-scroll { scrollbar-width: none; }
+  .hide-scroll::-webkit-scrollbar { display: none; }
+}
+
+/* 지도 라이브러리 DOM */
+.maplibregl-ctrl-attrib { font-size: 10px; }
+.maplibregl-ctrl-bottom-right { z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
